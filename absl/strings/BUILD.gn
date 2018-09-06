@@ -1,0 +1,14 @@
+static_library("strings") {
+  public_configs = ["//third_party/abseil-cpp:abseil_config"]
+
+  sources = [
+    "ascii.h",
+    "ascii.cc",
+    "escaping.h",
+    "escaping.cc",
+  ]
+
+  deps = [
+    "//third_party/abseil-cpp/absl/base:core_headers",
+  ]
+}
