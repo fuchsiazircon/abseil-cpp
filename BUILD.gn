@@ -1,0 +1,11 @@
+static_library("abseil-cpp") {
+  public_deps = [
+    "//third_party/abseil-cpp/absl",
+  ]
+}
+
+config("abseil_config") {
+  include_dirs = [
+    "//third_party/abseil-cpp",
+  ]
+}
