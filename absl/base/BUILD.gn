@@ -14,3 +14,31 @@ static_library("core_headers") {
   ]
 }
 
+
+static_library("base") {
+  public_configs = ["//third_party/abseil-cpp:abseil_config"]
+
+  sources = [
+    "call_once.h",
+    "casts.h",
+    "internal/atomic_hook.h",
+    "internal/cycleclock.cc",
+    "internal/cycleclock.h",
+    "internal/low_level_scheduling.h",
+    "internal/per_thread_tls.h",
+    "internal/raw_logging.cc",
+    "internal/raw_logging.h",
+    "internal/spinlock.cc",
+    "internal/spinlock.h",
+    "internal/sysinfo.cc",
+    "internal/sysinfo.h",
+    "internal/thread_identity.cc",
+    "internal/thread_identity.h",
+    "internal/tsan_mutex_interface.h",
+    "internal/unscaledcycleclock.cc",
+    "internal/unscaledcycleclock.h",
+    "log_severity.h",
+  ]
+
+  deps = [":core_headers"]
+}

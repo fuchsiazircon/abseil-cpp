@@ -12,4 +12,10 @@ config("abseil_config") {
   include_dirs = [
     "//third_party/abseil-cpp",
   ]
+
+  cflags = [
+    # Google style does not use unsigned integers, though STL containers
+    # have unsigned types.
+    "-Wno-sign-compare",
+  ]
 }
