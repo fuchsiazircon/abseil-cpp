@@ -17,5 +17,6 @@ config("abseil_config") {
     # Google style does not use unsigned integers, though STL containers
     # have unsigned types.
     "-Wno-sign-compare",
+    "-Wno-missing-field-initializers",
   ]
 }
