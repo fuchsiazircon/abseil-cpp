@@ -1,0 +1,71 @@
+static_library("stacktrace") {
+  public_configs = ["//third_party/abseil-cpp:abseil_config"]
+
+  sources = [
+    "stacktrace.cc",
+    "stacktrace.h",
+  ]
+
+  deps = [
+    ":debugging_internal",
+    "//third_party/abseil-cpp/absl/base:base",
+    "//third_party/abseil-cpp/absl/base:core_headers",
+  ]
+}
+
+static_library("symbolize") {
+  sources = [
+    "internal/symbolize.h",
+    "symbolize.cc",
+    "symbolize_elf.inc",
+    "symbolize.h",
+    "symbolize_unimplemented.inc",
+    "symbolize_win32.inc",
+  ]
+
+  deps = [
+    ":debugging_internal",
+    ":demangle_internal",
+    "//third_party/abseil-cpp/absl/base:base",
+    "//third_party/abseil-cpp/absl/base:core_headers",
+    "//third_party/abseil-cpp/absl/base:malloc_internal",
+  ]
+}
+
+static_library("debugging_internal") {
+  public_configs = ["//third_party/abseil-cpp:abseil_config"]
+
+  sources = [
+    "internal/address_is_readable.cc",
+    "internal/address_is_readable.h",
+    "internal/elf_mem_image.cc",
+    "internal/elf_mem_image.h",
+    "internal/stacktrace_aarch64-inl.inc",
+    "internal/stacktrace_arm-inl.inc",
+    "internal/stacktrace_config.h",
+    "internal/stacktrace_generic-inl.inc",
+    "internal/stacktrace_powerpc-inl.inc",
+    "internal/stacktrace_unimplemented-inl.inc",
+    "internal/stacktrace_win32-inl.inc",
+    "internal/stacktrace_x86-inl.inc",
+    "internal/vdso_support.cc",
+    "internal/vdso_support.h",
+  ]
+
+  deps = [
+    "//third_party/abseil-cpp/absl/base:base",
+    "//third_party/abseil-cpp/absl/base:dynamic_annotations",
+  ]
+}
+
+static_library("demangle_internal") {
+  sources = [
+    "internal/demangle.cc",
+    "internal/demangle.h",
+  ]
+
+  deps = [
+    "//third_party/abseil-cpp/absl/base:base",
+    "//third_party/abseil-cpp/absl/base:core_headers",
+  ]
+}

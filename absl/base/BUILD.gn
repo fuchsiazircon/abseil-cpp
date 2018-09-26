@@ -14,6 +14,23 @@ static_library("core_headers") {
   ]
 }
 
+static_library("malloc_internal") {
+  public_configs = ["//third_party/abseil-cpp:abseil_config"]
+
+  sources = [
+    "internal/direct_mmap.h",
+    "internal/low_level_alloc.cc",
+    "internal/low_level_alloc.h",
+  ]
+
+  deps = [
+    ":base",
+    ":config",
+    ":core_headers",
+    ":dynamic_annotations",
+    ":spinlock_wait",
+  ]
+}
 
 static_library("base") {
   public_configs = ["//third_party/abseil-cpp:abseil_config"]
@@ -41,4 +58,48 @@ static_library("base") {
   ]
 
   deps = [":core_headers"]
+}
+
+static_library("spinlock_wait") {
+  public_configs = ["//third_party/abseil-cpp:abseil_config"]
+
+  sources = [
+    "internal/spinlock_akaros.inc",
+    "internal/spinlock_posix.inc",
+    "internal/spinlock_wait.cc",
+    "internal/spinlock_win32.inc",
+    "internal/scheduling_mode.h",
+    "internal/spinlock_wait.h",
+  ]
+
+  deps = [":core_headers"]
+}
+
+static_library("config") {
+  public_configs = ["//third_party/abseil-cpp:abseil_config"]
+
+  sources = [
+    "config.h",
+    "policy_checks.h",
+  ]
+}
+
+static_library("dynamic_annotations") {
+  public_configs = ["//third_party/abseil-cpp:abseil_config"]
+
+  sources = [
+    "dynamic_annotations.cc",
+    "dynamic_annotations.h",
+  ]
+}
+
+static_library("base_internal") {
+  public_configs = ["//third_party/abseil-cpp:abseil_config"]
+
+  sources = [
+    "internal/hide_ptr.h",
+    "internal/identity.h",
+    "internal/inline_variable.h",
+    "internal/invoke.h",
+  ]
 }
