@@ -128,3 +128,28 @@ source_set("spinlock_wait") {
   visibility = []
   visibility += [ "../base:*" ]
 }
+
+source_set("endian") {
+  public_configs = ["//third_party/abseil-cpp:abseil_config"]
+  sources = [
+    "internal/endian.h",
+    "internal/unaligned_access.h",
+  ]
+  deps = [
+    ":config",
+    ":core_headers",
+  ]
+}
+
+source_set("throw_delegate") {
+  public_configs = ["//third_party/abseil-cpp:abseil_config"]
+  sources = [
+    "internal/throw_delegate.cc",
+    "internal/throw_delegate.h",
+  ]
+  deps = [
+    ":base",
+    ":config",
+    ":core_headers",
+  ]
+}
