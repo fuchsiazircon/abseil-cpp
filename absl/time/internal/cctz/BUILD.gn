@@ -2,6 +2,13 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+# Please do not add more entries to this list. We plan to remove
+# abseil-cpp from the Fuchsia platform source tree once cobalt
+# moves out-of-tree.
+visibility = [
+  "//third_party/abseil-cpp/*",
+]
+
 source_set("civil_time") {
   public_configs = ["//third_party/abseil-cpp:abseil_config"]
 

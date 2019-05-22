@@ -2,6 +2,16 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+# Please do not add more entries to this list. We plan to remove
+# abseil-cpp from the Fuchsia platform source tree once cobalt
+# moves out-of-tree.
+visibility = [
+  "//garnet/bin/a11y/a11y_manager/*",
+  "//third_party/abseil-cpp/*",
+  "//third_party/cobalt/*",
+  "//third_party/tink/*",
+]
+
 static_library("abseil-cpp") {
   public_deps = [
     "//third_party/abseil-cpp/absl",
