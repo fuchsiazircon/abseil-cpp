@@ -7,13 +7,15 @@
 # moves out-of-tree.
 visibility = [
   "//third_party/abseil-cpp/*",
-  "//third_party/cobalt/*",
+  "$cobalt_root/*",
   "//third_party/tink/*",
 ]
 
 source_set("type_traits") {
-  public = ["type_traits.h"]
+  public = [
+    "type_traits.h",
+  ]
   deps = [
-    "../base:config"
+    "../base:config",
   ]
 }

@@ -7,12 +7,12 @@
 # moves out-of-tree.
 visibility = [
   "//third_party/abseil-cpp/*",
-  "//third_party/cobalt/*",
+  "$cobalt_root/*",
   "//third_party/tink/*",
 ]
 
 static_library("time") {
-  public_configs = ["//third_party/abseil-cpp:abseil_config"]
+  public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
 
   sources = [
     "clock.cc",

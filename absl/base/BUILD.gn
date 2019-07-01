@@ -7,12 +7,12 @@
 # moves out-of-tree.
 visibility = [
   "//third_party/abseil-cpp/*",
-  "//third_party/cobalt/*",
+  "$cobalt_root/*",
   "//third_party/tink/*",
 ]
 
 source_set("core_headers") {
-  public_configs = ["//third_party/abseil-cpp:abseil_config"]
+  public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
 
   public = [
     "attributes.h",
@@ -28,7 +28,7 @@ source_set("core_headers") {
 }
 
 source_set("base_internal") {
-  public_configs = ["//third_party/abseil-cpp:abseil_config"]
+  public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
 
   public = [
     "internal/hide_ptr.h",
@@ -41,7 +41,7 @@ source_set("base_internal") {
 }
 
 source_set("base") {
-  public_configs = ["//third_party/abseil-cpp:abseil_config"]
+  public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
 
   sources = [
     "internal/cycleclock.cc",
@@ -76,7 +76,7 @@ source_set("base") {
 }
 
 source_set("config") {
-  public_configs = ["//third_party/abseil-cpp:abseil_config"]
+  public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
 
   public = [
     "config.h",
@@ -85,7 +85,7 @@ source_set("config") {
 }
 
 source_set("malloc_internal") {
-  public_configs = ["//third_party/abseil-cpp:abseil_config"]
+  public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
 
   sources = [
     "internal/low_level_alloc.cc",
@@ -105,9 +105,8 @@ source_set("malloc_internal") {
   visibility += [ "../*" ]
 }
 
-
 source_set("dynamic_annotations") {
-  public_configs = ["//third_party/abseil-cpp:abseil_config"]
+  public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
 
   sources = [
     "dynamic_annotations.cc",
@@ -117,9 +116,8 @@ source_set("dynamic_annotations") {
   ]
 }
 
-
 source_set("spinlock_wait") {
-  public_configs = ["//third_party/abseil-cpp:abseil_config"]
+  public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
 
   sources = [
     "internal/spinlock_akaros.inc",
@@ -139,7 +137,7 @@ source_set("spinlock_wait") {
 }
 
 source_set("endian") {
-  public_configs = ["//third_party/abseil-cpp:abseil_config"]
+  public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
   sources = [
     "internal/endian.h",
     "internal/unaligned_access.h",
@@ -151,7 +149,7 @@ source_set("endian") {
 }
 
 source_set("throw_delegate") {
-  public_configs = ["//third_party/abseil-cpp:abseil_config"]
+  public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
   sources = [
     "internal/throw_delegate.cc",
     "internal/throw_delegate.h",

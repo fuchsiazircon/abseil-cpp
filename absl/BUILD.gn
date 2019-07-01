@@ -4,14 +4,14 @@
 
 visibility = [
   "//third_party/abseil-cpp/*",
-  "//third_party/cobalt/*",
+  "$cobalt_root/*",
   "//third_party/tink/*",
 ]
 
 static_library("absl") {
-  public_configs = ["//third_party/abseil-cpp:abseil_config"]
+  public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
 
   public_deps = [
-    "//third_party/abseil-cpp/absl/strings"
+    "//third_party/abseil-cpp/absl/strings",
   ]
 }

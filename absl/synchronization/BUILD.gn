@@ -12,7 +12,7 @@ visibility = [
 ]
 
 source_set("graphcycles_internal") {
-  public_configs = ["//third_party/abseil-cpp:abseil_config"]
+  public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
 
   sources = [
     "internal/graphcycles.cc",
@@ -31,7 +31,7 @@ source_set("graphcycles_internal") {
 }
 
 source_set("synchronization") {
-  public_configs = ["//third_party/abseil-cpp:abseil_config"]
+  public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
 
   sources = [
     "barrier.cc",
@@ -46,9 +46,9 @@ source_set("synchronization") {
     "internal/per_thread_sem.h",
     "internal/waiter.cc",
     "internal/waiter.h",
-    "notification.cc",
     "mutex.cc",
     "mutex.h",
+    "notification.cc",
     "notification.h",
   ]
   deps = [

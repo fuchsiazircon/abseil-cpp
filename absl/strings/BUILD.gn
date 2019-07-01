@@ -7,12 +7,12 @@
 # moves out-of-tree.
 visibility = [
   "//third_party/abseil-cpp/*",
-  "//third_party/cobalt/*",
+  "$cobalt_root/*",
   "//third_party/tink/*",
 ]
 
 static_library("strings") {
-  public_configs = ["//third_party/abseil-cpp:abseil_config"]
+  public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
 
   sources = [
     "ascii.cc",
@@ -36,14 +36,14 @@ static_library("strings") {
     "numbers.h",
     "str_cat.cc",
     "str_cat.h",
-    "string_view.cc",
-    "string_view.h",
-    "strip.h",
     "str_join.h",
     "str_replace.cc",
     "str_replace.h",
     "str_split.cc",
     "str_split.h",
+    "string_view.cc",
+    "string_view.h",
+    "strip.h",
     "substitute.cc",
     "substitute.h",
   ]
@@ -62,7 +62,7 @@ static_library("strings") {
 }
 
 static_library("internal") {
-  public_configs = ["//third_party/abseil-cpp:abseil_config"]
+  public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
 
   sources = [
     "internal/bits.h",

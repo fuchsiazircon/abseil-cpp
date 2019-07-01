@@ -4,12 +4,12 @@
 
 visibility = [
   "//third_party/abseil-cpp/*",
-  "//third_party/cobalt/*",
+  "$cobalt_root/*",
   "//third_party/tink/*",
 ]
 
 source_set("stacktrace") {
-  public_configs = ["//third_party/abseil-cpp:abseil_config"]
+  public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
 
   sources = [
     "stacktrace.cc",
@@ -24,7 +24,7 @@ source_set("stacktrace") {
   ]
 }
 source_set("symbolize") {
-  public_configs = ["//third_party/abseil-cpp:abseil_config"]
+  public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
 
   sources = [
     "symbolize.cc",
@@ -46,7 +46,7 @@ source_set("symbolize") {
 }
 
 source_set("demangle_internal") {
-  public_configs = ["//third_party/abseil-cpp:abseil_config"]
+  public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
 
   sources = [
     "internal/demangle.cc",
@@ -61,7 +61,7 @@ source_set("demangle_internal") {
 }
 
 source_set("debugging_internal") {
-  public_configs = ["//third_party/abseil-cpp:abseil_config"]
+  public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
 
   sources = [
     "internal/address_is_readable.cc",
