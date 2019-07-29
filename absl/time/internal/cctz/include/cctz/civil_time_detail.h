@@ -25,6 +25,10 @@
 #define CONSTEXPR_D constexpr  // data
 #define CONSTEXPR_F constexpr  // function
 #define CONSTEXPR_M constexpr  // member
+#if __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wc++98-c++11-compat"
+#endif
 #else
 #define CONSTEXPR_D const
 #define CONSTEXPR_F inline
@@ -556,5 +560,9 @@ std::ostream& operator<<(std::ostream& os, weekday wd);
 #undef CONSTEXPR_M
 #undef CONSTEXPR_F
 #undef CONSTEXPR_D
+
+#if __clang__
+#pragma clang diagnostic pop
+#endif
 
 #endif  // ABSL_TIME_INTERNAL_CCTZ_CIVIL_TIME_DETAIL_H_
