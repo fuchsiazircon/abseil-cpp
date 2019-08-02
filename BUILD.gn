@@ -25,5 +25,10 @@ config("abseil_config") {
     # have unsigned types.
     "-Wno-sign-compare",
     "-Wno-missing-field-initializers",
+
+    # TODO: disable -Wimplicit-int-float-conversion which has been introduced
+    # in https://reviews.llvm.org/D64666 and is failing in duration.cc:190:12
+    "-Wno-unknown-warning-option",
+    "-Wno-error=implicit-int-float-conversion",
   ]
 }
