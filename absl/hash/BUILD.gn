@@ -7,10 +7,13 @@ visibility = [
   "$cobalt_root/*",
   "//third_party/tink/*",
 ]
+
 # CC Library : hash
 source_set("hash") {
   public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
-  public = [ "hash.h" ]
+  public = [
+    "hash.h",
+  ]
   sources = [
     "internal/hash.cc",
     "internal/hash.h",
@@ -32,12 +35,15 @@ source_set("hash") {
 # CC Library : city
 source_set("city") {
   public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
-  public = [ "internal/city.h" ]
-  sources = [ "internal/city.cc" ]
+  public = [
+    "internal/city.h",
+  ]
+  sources = [
+    "internal/city.cc",
+  ]
   public_deps = [
     "../base:config",
     "../base:core_headers",
     "../base:endian",
   ]
 }
-
