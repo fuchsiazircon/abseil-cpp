@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e7e0c7b7_6823a389",
+        "filename": "absl/algorithm/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-10-09T16:34:42Z",
+      "side": 1,
+      "message": "Have you run gn format on these files? This seems like an odd order.",
+      "range": {
+        "startLine": 6,
+        "startChar": 2,
+        "endLine": 8,
+        "endChar": 24
+      },
+      "revId": "c69807b0470fa9c30110f7ffc5d00c735a5f2f9e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
