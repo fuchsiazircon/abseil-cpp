@@ -160,3 +160,9 @@ source_set("throw_delegate") {
     ":core_headers",
   ]
 }
+
+source_set("bits") {
+  public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
+  public = [ "internal/bits.h" ]
+  public_deps = [ ":core_headers" ]
+}
