@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30487235_8e50047c",
+        "filename": "absl/flags/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 7280
+      },
+      "writtenOn": "2019-11-25T14:59:25Z",
+      "side": 1,
+      "message": "I don\u0027t feel like this comment reflects the current thinking.",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 20
+      },
+      "revId": "a2ab69822714232dce8a06283010f71c41e5f80d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f28bcf2f_3aa77ed8",
+        "filename": "absl/flags/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 7280
+      },
+      "writtenOn": "2019-11-25T14:59:25Z",
+      "side": 1,
+      "message": "I feel like this list definitely does not reflect the current thinking. I feel like a very important subcodebase is likely missing from this list.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 1
+      },
+      "revId": "a2ab69822714232dce8a06283010f71c41e5f80d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
