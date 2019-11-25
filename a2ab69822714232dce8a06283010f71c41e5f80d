@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "93859f34_118e8792",
+        "filename": "absl/flags/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5220
+      },
+      "writtenOn": "2019-11-25T15:26:15Z",
+      "side": 1,
+      "message": "I think this part is correct.",
+      "parentUuid": "30487235_8e50047c",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 20
+      },
+      "revId": "a2ab69822714232dce8a06283010f71c41e5f80d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f28bcf2f_3aa77ed8",
         "filename": "absl/flags/BUILD.gn",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-11-25T14:59:25Z",
       "side": 1,
       "message": "I feel like this list definitely does not reflect the current thinking. I feel like a very important subcodebase is likely missing from this list.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 1
+      },
+      "revId": "a2ab69822714232dce8a06283010f71c41e5f80d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8cb4034_848cc0be",
+        "filename": "absl/flags/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5220
+      },
+      "writtenOn": "2019-11-25T15:26:15Z",
+      "side": 1,
+      "message": "Done. But doesn\u0027t matter at all, and has not been changed on others, because we rely on the top level BUILD.gn for inclusion.",
+      "parentUuid": "f28bcf2f_3aa77ed8",
       "range": {
         "startLine": 8,
         "startChar": 0,
