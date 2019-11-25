@@ -13,5 +13,6 @@ static_library("absl") {
 
   public_deps = [
     "//third_party/abseil-cpp/absl/strings",
+    "//third_party/abseil-cpp/absl/flags",
   ]
 }

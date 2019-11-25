@@ -1,0 +1,74 @@
+# Copyright 2019 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+# Please do not add more entries to this list. We plan to remove
+# abseil-cpp from the Fuchsia platform source tree once cobalt
+# moves out-of-tree.
+visibility = [
+  "//third_party/abseil-cpp/*",
+  "$cobalt_root/*",
+  "//third_party/tink/*",
+]
+
+static_library("flags") {
+  public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
+
+  sources = [
+    "config.h",
+    "declare.h",
+    "flag.cc",
+    "flag.h",
+    "marshalling.cc",
+    "marshalling.h",
+    "parse.cc",
+    "parse.h",
+    "usage.cc",
+    "usage_config.cc",
+    "usage_config.h",
+    "usage.h",
+  ]
+
+  public_deps = [
+    "../strings",
+    "../synchronization",
+  ]
+
+  deps = [
+    ":internal",
+    "../base",
+    "../base:config",
+    "../base:core_headers",
+    "../base:endian",
+    "../base:throw_delegate",
+    "../memory",
+    "../meta:type_traits",
+    "../numeric:int128",
+  ]
+}
+
+static_library("internal") {
+  public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
+
+  public_deps = [
+    "../strings",
+    "../synchronization",
+  ]
+
+  sources = [
+    "internal/commandlineflag.cc",
+    "internal/commandlineflag.h",
+    "internal/flag.cc",
+    "internal/flag.h",
+    "internal/parse.h",
+    "internal/path_util.h",
+    "internal/program_name.cc",
+    "internal/program_name.h",
+    "internal/registry.cc",
+    "internal/registry.h",
+    "internal/type_erased.cc",
+    "internal/type_erased.h",
+    "internal/usage.cc",
+    "internal/usage.h",
+  ]
+}
