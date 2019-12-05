@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "824c28aa_f5f99fa7",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 5275
+      },
+      "writtenOn": "2019-12-05T21:13:29Z",
+      "side": 1,
+      "message": "We should not use abseil\u0027s base64 encoder.  We should use //third_party/modp_b64 instead.",
+      "revId": "bce5085fba1dd29b544fc5735fb7433b4cdd1116",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
