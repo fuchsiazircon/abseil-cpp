@@ -6,9 +6,13 @@
 # abseil-cpp from the Fuchsia platform source tree once cobalt
 # moves out-of-tree.
 visibility = [
-  "//src/ledger/*",
-  "//third_party/abseil-cpp/*",
   "$cobalt_root/*",
+  "//src/cobalt/*",
+  "//src/ledger/*",
+  "//src/lib/cobalt/*",
+  "//src/lib/inspect_deprecated/query:json_formatter",
+  "//src/ui/tools/gltf_export:gltf_export",
+  "//third_party/abseil-cpp/*",
   "//third_party/tink/*",
 ]
 
