@@ -50,6 +50,7 @@ source_set("base") {
     "internal/sysinfo.cc",
     "internal/thread_identity.cc",
     "internal/unscaledcycleclock.cc",
+    "log_severity.cc",
   ]
   public = [
     "call_once.h",
