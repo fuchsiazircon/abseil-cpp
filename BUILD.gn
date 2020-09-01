@@ -31,5 +31,7 @@ config("abseil_config") {
     # in https://reviews.llvm.org/D64666 and is failing in duration.cc:190:12
     "-Wno-unknown-warning-option",
     "-Wno-implicit-int-float-conversion",
+
+    "-Wno-conversion",
   ]
 }
