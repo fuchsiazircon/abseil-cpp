@@ -8,6 +8,13 @@ visibility = [
   "//third_party/tink/*",
 ]
 
+group("tests") {
+  testonly = true
+  deps = [
+    "time:tests"
+  ]
+}
+
 static_library("absl") {
   public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
 

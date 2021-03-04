@@ -11,6 +11,13 @@ visibility = [
   "//third_party/tink/*",
 ]
 
+group("tests") {
+  testonly = true
+  deps = [
+    ":internal/cctz:tests"
+  ]
+}
+
 static_library("time") {
   public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
 
