@@ -10,7 +10,15 @@ visibility = [
   "//third_party/abseil-cpp/*",
   "$cobalt_root/*",
   "//third_party/tink/*",
+  "//:additional_universe_packages",
 ]
+
+group("tests") {
+  testonly = true
+  deps = [
+    "absl:tests"
+  ]
+}
 
 static_library("abseil-cpp") {
   public_deps = [

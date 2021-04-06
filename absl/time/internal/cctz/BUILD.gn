@@ -2,10 +2,21 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import("//build/test.gni")
+import("//src/sys/build/components.gni")
+import("//src/lib/icu/tzdata/zoneinfo_config_data.gni")
+
 # Please do not add more entries to this list. We plan to remove
 # abseil-cpp from the Fuchsia platform source tree once cobalt
 # moves out-of-tree.
 visibility = [ "//third_party/abseil-cpp/*" ]
+
+group("tests") {
+  testonly = true
+  deps = [
+    ":time-zone-lookup-test-pkg",
+  ]
+}
 
 source_set("civil_time") {
   public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
@@ -47,4 +58,29 @@ source_set("time_zone") {
   deps = [
     ":civil_time",
   ]
+}
+
+test("time-zone-lookup-test") {
+  sources = [
+    "src/time_zone_lookup_test.cc"
+  ]
+  deps = [
+    ":time_zone",
+    "//src/lib/fxl/test:gtest_main",
+    "//third_party/googletest:gtest",
+  ]
+}
+
+fuchsia_unittest_package("time-zone-lookup-test-pkg") {
+  package_name = "time-zone-lookup-test"
+  component_name = "time-zone-lookup-test"
+  manifest = "meta/time-zone-lookup-test.cmx"
+  deps = [
+    ":time-zone-lookup-test",
+    ":zoneinfo-for-time-zone-lookup-test",
+  ]
+}
+
+zoneinfo_config_data("zoneinfo-for-time-zone-lookup-test") {
+  for_pkg = "time-zone-lookup-test"
 }

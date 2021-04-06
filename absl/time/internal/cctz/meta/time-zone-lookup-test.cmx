@@ -1,0 +1,13 @@
+{
+    "include": [
+        "sdk/lib/diagnostics/syslog/client.shard.cmx"
+    ],
+    "program": {
+        "binary": "test/time-zone-lookup-test"
+    },
+    "sandbox": {
+        "features": [
+            "config-data"
+        ]
+    }
+}
