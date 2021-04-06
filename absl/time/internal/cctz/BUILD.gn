@@ -2,10 +2,21 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import("//build/test.gni")
+import("//src/sys/build/components.gni")
+import("//src/lib/icu/tzdata/zoneinfo_config_data.gni")
+
 # Please do not add more entries to this list. We plan to remove
 # abseil-cpp from the Fuchsia platform source tree once cobalt
 # moves out-of-tree.
 visibility = [ "//third_party/abseil-cpp/*" ]
+
+group("tests") {
+  testonly = true
+  deps = [
+    ":cctz-tests",
+  ]
+}
 
 source_set("civil_time") {
   public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
@@ -48,3 +59,79 @@ source_set("time_zone") {
     ":civil_time",
   ]
 }
+
+test("civil-time-test") {
+  sources = [
+    "src/civil_time_test.cc",
+  ]
+  deps = [
+    ":civil_time",
+    ":time_zone",
+    "//src/lib/fxl/test:gtest_main",
+    "//third_party/googletest:gtest",
+  ]
+}
+
+fuchsia_unittest_component("civil-time-test-cmp") {
+  component_name = "civil-time-test"
+  manifest = "meta/civil-time-test.cmx"
+  deps = [
+    ":civil-time-test"
+  ]
+}
+
+
+test("time-zone-format-test") {
+  sources = [
+    "src/time_zone_format_test.cc"
+  ]
+  deps = [
+    ":time_zone",
+    "//src/lib/fxl/test:gtest_main",
+    "//third_party/googletest:gtest",
+    "//third_party/googletest:gmock",
+  ]
+}
+
+fuchsia_unittest_component("time-zone-format-test-cmp") {
+  component_name = "time-zone-format-test"
+  manifest = "meta/time-zone-format-test.cmx"
+  deps = [
+    ":time-zone-format-test"
+  ]
+}
+
+test("time-zone-lookup-test") {
+  sources = [
+    "src/time_zone_lookup_test.cc"
+  ]
+  deps = [
+    ":time_zone",
+    "//src/lib/fxl/test:gtest_main",
+    "//third_party/googletest:gtest",
+  ]
+}
+
+fuchsia_unittest_component("time-zone-lookup-test-cmp") {
+  component_name = "time-zone-lookup-test"
+  manifest = "meta/time-zone-lookup-test.cmx"
+  deps = [
+    ":time-zone-lookup-test"
+  ]
+}
+
+fuchsia_test_package("cctz-tests") {
+  test_components = [
+    ":civil-time-test-cmp",
+    ":time-zone-format-test-cmp",
+    ":time-zone-lookup-test-cmp",
+  ]
+  deps = [
+    ":zoneinfo-for-cctz-tests"
+  ]
+}
+
+zoneinfo_config_data("zoneinfo-for-cctz-tests") {
+  for_pkg = "cctz-tests"
+}
+
