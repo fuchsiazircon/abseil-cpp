@@ -1,0 +1,16 @@
+{
+    "include": [
+        "sdk/lib/diagnostics/syslog/client.shard.cmx"
+    ],
+    "program": {
+        "binary": "test/time-zone-lookup-test",
+        "env_vars": [
+            "TZDIR=/config/data/tzdata/zoneinfo/tzif2"
+        ]
+    },
+    "sandbox": {
+        "features": [
+            "config-data"
+        ]
+    }
+}
