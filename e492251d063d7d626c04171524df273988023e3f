@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d54e64c7_c804e89a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 48504
+      },
+      "writtenOn": "2021-05-14T19:01:32Z",
+      "side": 1,
+      "message": "Adding cobalt OWNERS file as owners for //third_party/abseil-cpp. see http://go/fuchsia-third-party-owners-faq for more info",
+      "revId": "e492251d063d7d626c04171524df273988023e3f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
