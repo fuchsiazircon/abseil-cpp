@@ -3,8 +3,8 @@
 # found in the LICENSE file.
 
 visibility = [
-  "//third_party/abseil-cpp/*",
   "$cobalt_root/*",
+  "//third_party/abseil-cpp/*",
   "//third_party/tink/*",
 ]
 
@@ -12,14 +12,13 @@ static_library("absl") {
   public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
 
   public_deps = [
-    "//third_party/abseil-cpp/absl/base:core_headers",
     "//third_party/abseil-cpp/absl/base:base",
+    "//third_party/abseil-cpp/absl/base:bits",
     "//third_party/abseil-cpp/absl/base:config",
+    "//third_party/abseil-cpp/absl/base:core_headers",
     "//third_party/abseil-cpp/absl/base:dynamic_annotations",
     "//third_party/abseil-cpp/absl/base:endian",
     "//third_party/abseil-cpp/absl/base:throw_delegate",
-    "//third_party/abseil-cpp/absl/base:bits",
-    "//third_party/abseil-cpp/absl/flags",
     "//third_party/abseil-cpp/absl/strings",
     "//third_party/abseil-cpp/absl/utility",
   ]

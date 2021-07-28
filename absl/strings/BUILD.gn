@@ -6,8 +6,9 @@
 # abseil-cpp from the Fuchsia platform source tree once cobalt
 # moves out-of-tree.
 visibility = [
-  "//third_party/abseil-cpp/*",
   "$cobalt_root/*",
+  "//third_party/abseil-cpp/*",
+  "//third_party/grpc:*",
   "//third_party/tink/*",
 ]
 
@@ -16,27 +17,38 @@ static_library("strings") {
 
   sources = [
     "ascii.cc",
-    "ascii.h",
     "charconv.cc",
-    "charconv.h",
     "escaping.cc",
-    "escaping.h",
+    "internal/charconv_bigint.cc",
+    "internal/charconv_bigint.h",
+    "internal/charconv_parse.cc",
+    "internal/charconv_parse.h",
+    "internal/memutil.cc",
+    "internal/memutil.h",
+    "internal/stl_type_traits.h",
+    "internal/str_join_internal.h",
+    "internal/str_split_internal.h",
     "match.cc",
-    "match.h",
     "numbers.cc",
-    "numbers.h",
     "str_cat.cc",
-    "str_cat.h",
-    "str_format.h",
+    "str_replace.cc",
+    "str_split.cc",
     "string_view.cc",
+    "substitute.cc",
+  ]
+  public = [
+    "ascii.h",
+    "charconv.h",
+    "escaping.h",
+    "internal/string_constant.h",
+    "match.h",
+    "numbers.h",
+    "str_cat.h",
+    "str_join.h",
+    "str_replace.h",
+    "str_split.h",
     "string_view.h",
     "strip.h",
-    "str_join.h",
-    "str_replace.cc",
-    "str_replace.h",
-    "str_split.cc",
-    "str_split.h",
-    "substitute.cc",
     "substitute.h",
   ]
 
@@ -46,9 +58,11 @@ static_library("strings") {
     "../base:config",
     "../base:core_headers",
     "../base:endian",
+    "../base:raw_logging_internal",
     "../base:throw_delegate",
     "../memory",
     "../meta:type_traits",
+    "../numeric:bits",
     "../numeric:int128",
   ]
 }
@@ -57,35 +71,113 @@ static_library("internal") {
   public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
 
   sources = [
-    "internal/charconv_bigint.cc",
-    "internal/charconv_bigint.h",
-    "internal/charconv_parse.cc",
-    "internal/charconv_parse.h",
-    "internal/char_map.h",
-    "internal/memutil.cc",
-    "internal/memutil.h",
+    "internal/escaping.cc",
     "internal/ostringstream.cc",
-    "internal/ostringstream.h",
-    "internal/pow10_helper.cc",
-    "internal/pow10_helper.h",
-    "internal/resize_uninitialized.h",
-    "internal/stl_type_traits.h",
-    "internal/str_format/arg.cc",
-    "internal/str_format/arg.h",
-    "internal/str_format/bind.cc",
-    "internal/str_format/bind.h",
-    "internal/str_format/checker.h",
-    "internal/str_format/extension.cc",
-    "internal/str_format/extension.h",
-    "internal/str_format/float_conversion.cc",
-    "internal/str_format/float_conversion.h",
-    "internal/str_format/output.cc",
-    "internal/str_format/output.h",
-    "internal/str_format/parser.cc",
-    "internal/str_format/parser.h",
-    "internal/str_join_internal.h",
-    "internal/str_split_internal.h",
     "internal/utf8.cc",
+  ]
+  public = [
+    "internal/char_map.h",
+    "internal/escaping.h",
+    "internal/ostringstream.h",
+    "internal/resize_uninitialized.h",
     "internal/utf8.h",
   ]
+  deps = [
+    "../base:config",
+    "../base:core_headers",
+    "../base:endian",
+    "../base:raw_logging_internal",
+    "../meta:type_traits",
+  ]
+}
+
+source_set("cord_internal") {
+  public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
+
+  sources = [
+    "internal/cord_internal.cc",
+    "internal/cord_rep_ring.cc",
+  ]
+  public = [
+    "internal/cord_internal.h",
+    "internal/cord_rep_flat.h",
+    "internal/cord_rep_ring.h",
+    "internal/cord_rep_ring_reader.h",
+  ]
+  deps = [
+    ":strings",
+    "../base:base_internal",
+    "../base:config",
+    "../base:core_headers",
+    "../base:endian",
+    "../base:raw_logging_internal",
+    "../base:throw_delegate",
+    "../container:compressed_tuple",
+    "../container:inlined_vector",
+    "../container:layout",
+    "../meta:type_traits",
+  ]
+}
+
+source_set("cord") {
+  public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
+
+  sources = [ "cord.cc" ]
+  public = [ "cord.h" ]
+  deps = [
+    ":cord_internal",
+    ":internal",
+    ":str_format",
+    ":strings",
+    "../base",
+    "../base:core_headers",
+    "../base:endian",
+    "../base:raw_logging_internal",
+    "../container:fixed_array",
+    "../container:inlined_vector",
+    "../functional:function_ref",
+    "../meta:type_traits",
+    "../types:optional",
+  ]
+}
+
+source_set("str_format_internal") {
+  public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
+
+  sources = [
+    "internal/str_format/arg.cc",
+    "internal/str_format/bind.cc",
+    "internal/str_format/extension.cc",
+    "internal/str_format/float_conversion.cc",
+    "internal/str_format/output.cc",
+    "internal/str_format/parser.cc",
+  ]
+  public = [
+    "internal/str_format/arg.h",
+    "internal/str_format/bind.h",
+    "internal/str_format/checker.h",
+    "internal/str_format/extension.h",
+    "internal/str_format/float_conversion.h",
+    "internal/str_format/output.h",
+    "internal/str_format/parser.h",
+  ]
+  deps = [
+    ":strings",
+    "../base:config",
+    "../base:core_headers",
+    "../functional:function_ref",
+    "../meta:type_traits",
+    "../numeric:bits",
+    "../numeric:int128",
+    "../numeric:representation",
+    "../types:optional",
+    "../types:span",
+  ]
+}
+
+source_set("str_format") {
+  public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
+
+  public = [ "str_format.h" ]
+  deps = [ ":str_format_internal" ]
 }

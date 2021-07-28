@@ -3,28 +3,23 @@
 # found in the LICENSE file.
 
 visibility = [
-  "//third_party/abseil-cpp/*",
   "$cobalt_root/*",
+  "//third_party/abseil-cpp/*",
+  "//third_party/grpc:*",
   "//third_party/tink/*",
 ]
 
 # CC Library : compressed_tuple
 source_set("compressed_tuple") {
   public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
-  public = [
-    "internal/compressed_tuple.h",
-  ]
-  public_deps = [
-    "../utility:utility",
-  ]
+  public = [ "internal/compressed_tuple.h" ]
+  public_deps = [ "../utility:utility" ]
 }
 
 # CC Library : fixed_array
 source_set("fixed_array") {
   public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
-  public = [
-    "fixed_array.h",
-  ]
+  public = [ "fixed_array.h" ]
   public_deps = [
     ":compressed_tuple",
     "../algorithm:algorithm",
@@ -38,9 +33,7 @@ source_set("fixed_array") {
 # CC Library : flat_hash_map
 source_set("flat_hash_map") {
   public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
-  public = [
-    "flat_hash_map.h",
-  ]
+  public = [ "flat_hash_map.h" ]
   public_deps = [
     ":container_memory",
     ":hash_function_defaults",
@@ -53,9 +46,7 @@ source_set("flat_hash_map") {
 # CC Library : container_memory
 source_set("container_memory") {
   public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
-  public = [
-    "internal/container_memory.h",
-  ]
+  public = [ "internal/container_memory.h" ]
   public_deps = [
     "../memory:memory",
     "../utility:utility",
@@ -65,9 +56,7 @@ source_set("container_memory") {
 # CC Library : hash_function_defaults
 source_set("hash_function_defaults") {
   public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
-  public = [
-    "internal/hash_function_defaults.h",
-  ]
+  public = [ "internal/hash_function_defaults.h" ]
   public_deps = [
     "../base:config",
     "../hash:hash",
@@ -78,28 +67,20 @@ source_set("hash_function_defaults") {
 # CC Library : hash_policy_traits
 source_set("hash_policy_traits") {
   public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
-  public = [
-    "internal/hash_policy_traits.h",
-  ]
-  public_deps = [
-    "../meta:type_traits",
-  ]
+  public = [ "internal/hash_policy_traits.h" ]
+  public_deps = [ "../meta:type_traits" ]
 }
 
 # CC Library : hashtable_debug_hooks
 source_set("hashtable_debug_hooks") {
   public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
-  public = [
-    "internal/hashtable_debug_hooks.h",
-  ]
+  public = [ "internal/hashtable_debug_hooks.h" ]
 }
 
 # CC Library : hashtablez_sampler
 source_set("hashtablez_sampler") {
   public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
-  public = [
-    "internal/hashtablez_sampler.h",
-  ]
+  public = [ "internal/hashtablez_sampler.h" ]
   sources = [
     "internal/hashtablez_sampler.cc",
     "internal/hashtablez_sampler_force_weak_definition.cc",
@@ -118,9 +99,7 @@ source_set("hashtablez_sampler") {
 # CC Library : raw_hash_map
 source_set("raw_hash_map") {
   public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
-  public = [
-    "internal/raw_hash_map.h",
-  ]
+  public = [ "internal/raw_hash_map.h" ]
   public_deps = [
     ":container_memory",
     ":raw_hash_set",
@@ -131,17 +110,13 @@ source_set("raw_hash_map") {
 # CC Library : have_sse
 source_set("have_sse") {
   public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
-  public = [
-    "internal/have_sse.h",
-  ]
+  public = [ "internal/have_sse.h" ]
 }
 
 # CC Library : common
 source_set("common") {
   public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
-  public = [
-    "internal/common.h",
-  ]
+  public = [ "internal/common.h" ]
   public_deps = [
     "../meta:type_traits",
     "../types:optional",
@@ -151,12 +126,8 @@ source_set("common") {
 # CC Library : raw_hash_set
 source_set("raw_hash_set") {
   public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
-  public = [
-    "internal/raw_hash_set.h",
-  ]
-  sources = [
-    "internal/raw_hash_set.cc",
-  ]
+  public = [ "internal/raw_hash_set.h" ]
+  sources = [ "internal/raw_hash_set.cc" ]
   public_deps = [
     ":common",
     ":compressed_tuple",
@@ -176,12 +147,37 @@ source_set("raw_hash_set") {
   ]
 }
 
+# CC Library : inlined_vector_internal
+source_set("inlined_vector_internal") {
+  public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
+
+  public = [ "internal/inlined_vector.h" ]
+  deps = [
+    ":compressed_tuple",
+    "../base:core_headers",
+    "../memory",
+    "../meta:type_traits",
+    "../types:span",
+  ]
+}
+
+# CC Library : inlined_vector
+source_set("inlined_vector") {
+  public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
+  public = [ "inlined_vector.h" ]
+  deps = [
+    ":inlined_vector_internal",
+    "../algorithm",
+    "../base:core_headers",
+    "../base:throw_delegate",
+    "../memory",
+  ]
+}
+
 # CC Library : layout
 source_set("layout") {
   public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
-  public = [
-    "internal/layout.h",
-  ]
+  public = [ "internal/layout.h" ]
   public_deps = [
     "../base:core_headers",
     "../meta:type_traits",
