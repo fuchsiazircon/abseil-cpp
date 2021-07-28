@@ -6,12 +6,12 @@
 # abseil-cpp from the Fuchsia platform source tree once cobalt
 # moves out-of-tree.
 visibility = [
-  "//third_party/abseil-cpp/*",
   "$cobalt_root/*",
+  "//third_party/abseil-cpp/*",
   "//third_party/tink/*",
 ]
 
-static_library("time") {
+source_set("time") {
   public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
 
   sources = [

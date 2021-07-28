@@ -3,47 +3,54 @@
 # found in the LICENSE file.
 
 visibility = [
-  "//third_party/abseil-cpp/*",
   "$cobalt_root/*",
+  "//third_party/abseil-cpp/*",
   "//third_party/tink/*",
 ]
 
 # CC Library : hash
 source_set("hash") {
   public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
-  public = [
-    "hash.h",
-  ]
+  public = [ "hash.h" ]
   sources = [
     "internal/hash.cc",
     "internal/hash.h",
   ]
   public_deps = [
     ":city",
+    ":wyhash",
+    "../base:config",
     "../base:core_headers",
     "../base:endian",
     "../container:fixed_array",
     "../meta:type_traits",
     "../numeric:int128",
-    "../strings:strings",
+    "../strings",
     "../types:optional",
     "../types:variant",
-    "../utility:utility",
+    "../utility",
   ]
 }
 
 # CC Library : city
 source_set("city") {
   public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
-  public = [
-    "internal/city.h",
-  ]
-  sources = [
-    "internal/city.cc",
-  ]
+  public = [ "internal/city.h" ]
+  sources = [ "internal/city.cc" ]
   public_deps = [
     "../base:config",
     "../base:core_headers",
     "../base:endian",
+  ]
+}
+
+# CC Library : wyhash
+source_set("wyhash") {
+  sources = [ "internal/wyhash.cc" ]
+  public = [ "internal/wyhash.h" ]
+  deps = [
+    "../base:config",
+    "../base:endian",
+    "../numeric:int128",
   ]
 }

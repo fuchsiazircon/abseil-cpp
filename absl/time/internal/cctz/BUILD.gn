@@ -10,9 +10,7 @@ visibility = [ "//third_party/abseil-cpp/*" ]
 source_set("civil_time") {
   public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
 
-  sources = [
-    "src/civil_time_detail.cc",
-  ]
+  sources = [ "src/civil_time_detail.cc" ]
   public = [
     "include/cctz/civil_time.h",
     "include/cctz/civil_time_detail.h",
@@ -44,7 +42,5 @@ source_set("time_zone") {
     "include/cctz/time_zone.h",
     "include/cctz/zone_info_source.h",
   ]
-  deps = [
-    ":civil_time",
-  ]
+  deps = [ ":civil_time" ]
 }
