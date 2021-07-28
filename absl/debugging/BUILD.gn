@@ -3,20 +3,16 @@
 # found in the LICENSE file.
 
 visibility = [
-  "//third_party/abseil-cpp/*",
   "$cobalt_root/*",
+  "//third_party/abseil-cpp/*",
   "//third_party/tink/*",
 ]
 
 source_set("stacktrace") {
   public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
 
-  sources = [
-    "stacktrace.cc",
-  ]
-  public = [
-    "stacktrace.h",
-  ]
+  sources = [ "stacktrace.cc" ]
+  public = [ "stacktrace.h" ]
   deps = [
     ":debugging_internal",
     "../base",
@@ -48,12 +44,8 @@ source_set("symbolize") {
 source_set("demangle_internal") {
   public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
 
-  sources = [
-    "internal/demangle.cc",
-  ]
-  public = [
-    "internal/demangle.h",
-  ]
+  sources = [ "internal/demangle.cc" ]
+  public = [ "internal/demangle.h" ]
   deps = [
     "../base",
     "../base:core_headers",

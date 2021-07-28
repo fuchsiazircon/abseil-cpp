@@ -6,10 +6,23 @@
 # abseil-cpp from the Fuchsia platform source tree once cobalt
 # moves out-of-tree.
 visibility = [
-  "//third_party/abseil-cpp/*",
   "$cobalt_root/*",
+  "//third_party/abseil-cpp/*",
   "//third_party/tink/*",
 ]
+
+source_set("bits") {
+  public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
+
+  public = [
+    "bits.h",
+    "internal/bits.h",
+  ]
+  deps = [
+    "../base:config",
+    "../base:core_headers",
+  ]
+}
 
 source_set("int128") {
   public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
@@ -19,11 +32,17 @@ source_set("int128") {
     "int128_have_intrinsic.inc",
     "int128_no_intrinsic.inc",
   ]
-  public = [
-    "int128.h",
-  ]
+  public = [ "int128.h" ]
   deps = [
+    ":bits",
     "../base:config",
     "../base:core_headers",
   ]
+}
+
+source_set("representation") {
+  public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
+
+  public = [ "internal/representation.h" ]
+  deps = [ "../base:config" ]
 }

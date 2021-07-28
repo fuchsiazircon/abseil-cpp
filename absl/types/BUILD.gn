@@ -3,93 +3,129 @@
 # found in the LICENSE file.
 
 visibility = [
-  "//third_party/abseil-cpp/*",
   "$cobalt_root/*",
+  "//third_party/abseil-cpp/*",
   "//third_party/tink/*",
 ]
 
-# CC Library : span
+source_set("any") {
+  public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
+
+  public = [ "any.h" ]
+
+  deps = [
+    ":bad_any_cast",
+    "../base:config",
+    "../base:core_headers",
+    "../base:fast_type_id",
+    "../meta:type_traits",
+    "../utility",
+  ]
+}
+
+source_set("bad_any_cast") {
+  public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
+
+  public = [ "bad_any_cast.h" ]
+
+  deps = [
+    ":bad_any_cast_impl",
+    "../base:config",
+  ]
+}
+
+source_set("bad_any_cast_impl") {
+  public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
+
+  sources = [
+    "bad_any_cast.cc",
+    "bad_any_cast.h",
+  ]
+
+  deps = [
+    "../base:config",
+    "../base:raw_logging_internal",
+  ]
+}
+
 source_set("span") {
   public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
-  public = [
-    "span.h",
-  ]
-  sources = [
-    "internal/span.h",
-  ]
-  public_deps = [
-    "../algorithm:algorithm",
+
+  sources = [ "internal/span.h" ]
+  public = [ "span.h" ]
+
+  deps = [
+    "../algorithm",
     "../base:core_headers",
     "../base:throw_delegate",
     "../meta:type_traits",
   ]
 }
 
-# CC Library : optional
 source_set("optional") {
   public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
-  public = [
-    "optional.h",
-  ]
-  sources = [
-    "internal/optional.h",
-  ]
-  public_deps = [
+
+  sources = [ "internal/optional.h" ]
+  public = [ "optional.h" ]
+
+  deps = [
     ":bad_optional_access",
     "../base:base_internal",
     "../base:config",
     "../base:core_headers",
-    "../memory:memory",
+    "../memory",
     "../meta:type_traits",
-    "../utility:utility",
+    "../utility",
   ]
 }
 
-# CC Library : bad_optional_access
 source_set("bad_optional_access") {
   public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
-  public = [
-    "bad_optional_access.h",
-  ]
-  sources = [
-    "bad_optional_access.cc",
-  ]
-  public_deps = [
-    "../base",
+
+  sources = [ "bad_optional_access.cc" ]
+  public = [ "bad_optional_access.h" ]
+
+  deps = [
     "../base:config",
+    "../base:raw_logging_internal",
   ]
 }
 
-# CC Library : bad_variant_access
 source_set("bad_variant_access") {
   public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
-  public = [
-    "bad_variant_access.h",
-  ]
-  sources = [
-    "bad_variant_access.cc",
-  ]
-  public_deps = [
-    "../base",
+
+  sources = [ "bad_variant_access.cc" ]
+  public = [ "bad_variant_access.h" ]
+
+  deps = [
     "../base:config",
+    "../base:raw_logging_internal",
   ]
 }
 
-# CC Library : variant
 source_set("variant") {
   public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
-  public = [
-    "variant.h",
-  ]
-  sources = [
-    "internal/variant.h",
-  ]
-  public_deps = [
+
+  sources = [ "internal/variant.h" ]
+  public = [ "variant.h" ]
+
+  deps = [
     ":bad_variant_access",
     "../base:base_internal",
     "../base:config",
     "../base:core_headers",
     "../meta:type_traits",
-    "../utility:utility",
+    "../utility",
+  ]
+}
+
+source_set("compare") {
+  public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
+
+  public = [ "compare.h" ]
+
+  deps = [
+    "../base:core_headers",
+    "../meta:type_traits",
   ]
 }
