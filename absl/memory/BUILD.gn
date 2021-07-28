@@ -6,15 +6,16 @@
 # abseil-cpp from the Fuchsia platform source tree once cobalt
 # moves out-of-tree.
 visibility = [
-  "//third_party/abseil-cpp/*",
   "$cobalt_root/*",
+  "//third_party/abseil-cpp/*",
   "//third_party/tink/*",
 ]
 
 source_set("memory") {
-  public = [
-    "memory.h",
-  ]
+  public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
+
+  public = [ "memory.h" ]
+
   deps = [
     "../base:core_headers",
     "../meta:type_traits",
