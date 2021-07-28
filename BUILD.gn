@@ -6,16 +6,19 @@
 # abseil-cpp from the Fuchsia platform source tree once cobalt
 # moves out-of-tree.
 visibility = [
+  "$cobalt_root/*",
   "//src/ledger/*",
   "//third_party/abseil-cpp/*",
-  "$cobalt_root/*",
+  "//third_party/grpc:*",
   "//third_party/tink/*",
 ]
 
 static_library("abseil-cpp") {
-  public_deps = [
-    "//third_party/abseil-cpp/absl",
-  ]
+  public_deps = [ "//third_party/abseil-cpp/absl" ]
+}
+
+group("absl") {
+  public_deps = [ ":abseil-cpp" ]
 }
 
 config("abseil_config") {

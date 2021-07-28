@@ -3,20 +3,17 @@
 # found in the LICENSE file.
 
 visibility = [
-  "//third_party/abseil-cpp/*",
   "$cobalt_root/*",
+  "//third_party/abseil-cpp/*",
+  "//third_party/grpc:*",
   "//third_party/tink/*",
 ]
 
 # CC Library : span
 source_set("span") {
   public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
-  public = [
-    "span.h",
-  ]
-  sources = [
-    "internal/span.h",
-  ]
+  public = [ "span.h" ]
+  sources = [ "internal/span.h" ]
   public_deps = [
     "../algorithm:algorithm",
     "../base:core_headers",
@@ -28,12 +25,8 @@ source_set("span") {
 # CC Library : optional
 source_set("optional") {
   public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
-  public = [
-    "optional.h",
-  ]
-  sources = [
-    "internal/optional.h",
-  ]
+  public = [ "optional.h" ]
+  sources = [ "internal/optional.h" ]
   public_deps = [
     ":bad_optional_access",
     "../base:base_internal",
@@ -48,12 +41,8 @@ source_set("optional") {
 # CC Library : bad_optional_access
 source_set("bad_optional_access") {
   public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
-  public = [
-    "bad_optional_access.h",
-  ]
-  sources = [
-    "bad_optional_access.cc",
-  ]
+  public = [ "bad_optional_access.h" ]
+  sources = [ "bad_optional_access.cc" ]
   public_deps = [
     "../base",
     "../base:config",
@@ -63,12 +52,8 @@ source_set("bad_optional_access") {
 # CC Library : bad_variant_access
 source_set("bad_variant_access") {
   public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
-  public = [
-    "bad_variant_access.h",
-  ]
-  sources = [
-    "bad_variant_access.cc",
-  ]
+  public = [ "bad_variant_access.h" ]
+  sources = [ "bad_variant_access.cc" ]
   public_deps = [
     "../base",
     "../base:config",
@@ -78,12 +63,8 @@ source_set("bad_variant_access") {
 # CC Library : variant
 source_set("variant") {
   public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
-  public = [
-    "variant.h",
-  ]
-  sources = [
-    "internal/variant.h",
-  ]
+  public = [ "variant.h" ]
+  sources = [ "internal/variant.h" ]
   public_deps = [
     ":bad_variant_access",
     "../base:base_internal",

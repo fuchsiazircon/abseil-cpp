@@ -3,17 +3,15 @@
 # found in the LICENSE file.
 
 visibility = [
-  "//third_party/abseil-cpp/*",
   "$cobalt_root/*",
+  "//third_party/abseil-cpp/*",
   "//third_party/tink/*",
 ]
 
 # CC Library : utility
 source_set("utility") {
   public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
-  public = [
-    "utility.h",
-  ]
+  public = [ "utility.h" ]
   public_deps = [
     "../base:base_internal",
     "../base:config",
