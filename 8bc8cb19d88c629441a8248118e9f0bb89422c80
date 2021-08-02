@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c6284db_a86e374c",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 31430
+      },
+      "writtenOn": "2021-08-02T08:12:57Z",
+      "side": 1,
+      "message": "nit: Not from this change, but we could remove this, //src/ledger is no more",
+      "revId": "8bc8cb19d88c629441a8248118e9f0bb89422c80",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1208f7ad_aeb89171",
+        "filename": "absl/hash/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 31430
+      },
+      "writtenOn": "2021-08-02T08:12:57Z",
+      "side": 1,
+      "message": "Should this also have the same public_config as other targets?",
+      "revId": "8bc8cb19d88c629441a8248118e9f0bb89422c80",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0635625d_e479ce48",
+        "filename": "absl/memory/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 31430
+      },
+      "writtenOn": "2021-08-02T08:12:57Z",
+      "side": 1,
+      "message": "I think this gets public_configs \u003d [ \"//third_party/abseil-cpp:abseil_config\" ] from its dependencies, but should we add it here too for consistency?",
+      "revId": "8bc8cb19d88c629441a8248118e9f0bb89422c80",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40549ef9_c581b76a",
+        "filename": "absl/meta/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 31430
+      },
+      "writtenOn": "2021-08-02T08:12:57Z",
+      "side": 1,
+      "message": "public_configs \u003d [ \"//third_party/abseil-cpp:abseil_config\" ] ?",
+      "revId": "8bc8cb19d88c629441a8248118e9f0bb89422c80",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
