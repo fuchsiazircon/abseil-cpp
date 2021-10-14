@@ -16,6 +16,24 @@
       "message": "Is that on the visibility list (line 8)?",
       "revId": "c9a009e9b4759285ed7e44addf4a74596432d329",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18ff201e_142b8d3d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2021-10-14T23:54:31Z",
+      "side": 1,
+      "message": "It is not, but since it\u0027s also not part of the checkout, we have a script that adds it (will send OOB since it\u0027s in google3).",
+      "parentUuid": "8320853f_2be414d1",
+      "revId": "c9a009e9b4759285ed7e44addf4a74596432d329",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
