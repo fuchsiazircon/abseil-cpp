@@ -45,6 +45,7 @@ group("absl") {
     "numeric:bits",
     "numeric:int128",
     "numeric:representation",
+    "random",
     "status",
     "status:statusor",
     "strings",
