@@ -18,6 +18,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2e4b8fd_51b184d1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5050
+      },
+      "writtenOn": "2022-07-09T20:40:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b069926_116533df",
+      "revId": "4e60f73d55216d5ad401b4da2d16f27c929288ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29214548_ad1bb565",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-07-09T20:27:15Z",
       "side": 1,
       "message": "Why is this necessary? Likely this isn\u0027t being built by gcc or an older clang.",
+      "revId": "4e60f73d55216d5ad401b4da2d16f27c929288ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f9a498d_b8a9d241",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 5050
+      },
+      "writtenOn": "2022-07-09T20:40:41Z",
+      "side": 1,
+      "message": "That\u0027s because this warning is only supported by the tip-of-tree Clang which hasn\u0027t been rolled to Fuchsia yet. We could remove this after the next roll (but in practice we almost never do).",
+      "parentUuid": "29214548_ad1bb565",
       "revId": "4e60f73d55216d5ad401b4da2d16f27c929288ef",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
