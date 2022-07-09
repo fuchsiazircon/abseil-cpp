@@ -35,5 +35,9 @@ config("abseil_config") {
     "-Wno-implicit-int-float-conversion",
 
     "-Wno-conversion",
+
+    # TODO(fxbug.dev/104160): Clang has detected mismatched array bounds.
+    "-Wno-unknown-warning-option",
+    "-Wno-array-parameter",
   ]
 }
