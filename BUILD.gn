@@ -29,15 +29,20 @@ config("abseil_config") {
     "-Wno-sign-compare",
     "-Wno-missing-field-initializers",
 
-    # TODO: disable -Wimplicit-int-float-conversion which has been introduced
-    # in https://reviews.llvm.org/D64666 and is failing in duration.cc:190:12
-    "-Wno-unknown-warning-option",
-    "-Wno-implicit-int-float-conversion",
-
     "-Wno-conversion",
 
-    # TODO(fxbug.dev/104160): -Warray-parameter is failing in wyhash.cc:31.
+    # TODO(fxbug.dev/104049): This can be removed once all warning options
+    # bellow are supported by the current Fuchsia Clang toolchain.
     "-Wno-unknown-warning-option",
+
+    # TODO: disable -Wimplicit-int-float-conversion which has been introduced
+    # in https://reviews.llvm.org/D64666 and is failing in duration.cc:190:12
+    "-Wno-implicit-int-float-conversion",
+
+    # TODO(fxbug.dev/104160): -Warray-parameter is failing in wyhash.cc:31.
     "-Wno-array-parameter",
+
+    # TODO(fxbug.dev/104339): -Wdeprecated-builtins is failing in type_traits.h:293.
+    "-Wno-deprecated-builtins",
   ]
 }
