@@ -6,8 +6,10 @@
 # abseil-cpp from the Fuchsia platform source tree once cobalt
 # moves out-of-tree.
 visibility = [
+"//vendor/third_party/netstack-syscall-tests:*",
   "$cobalt_root/*",
   "//third_party/abseil-cpp/*",
+  "//third_party/gvisor_syscall_tests/*",
   "//third_party/tink/*",
 ]
 

@@ -3,6 +3,7 @@
 # found in the LICENSE file.
 
 visibility = [
+"//vendor/third_party/netstack-syscall-tests:*",
   "$cobalt_root/*",
   "//third_party/abseil-cpp/*",
   "//third_party/tink/*",
