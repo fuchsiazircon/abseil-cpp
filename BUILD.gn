@@ -10,6 +10,7 @@ visibility = [
   "//third_party/abseil-cpp/*",
   "//third_party/grpc:*",
   "//third_party/tink/*",
+  "//vendor/third_party/netstack-syscall-tests:*",
 ]
 
 group("abseil-cpp") {
