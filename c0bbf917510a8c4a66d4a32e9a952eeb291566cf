@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80576999_cbfbc380",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5275
+      },
+      "writtenOn": "2022-09-10T01:11:00Z",
+      "side": 1,
+      "message": "Please run \"fx format-code\"",
+      "revId": "c0bbf917510a8c4a66d4a32e9a952eeb291566cf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
