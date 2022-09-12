@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df680ce1_a27ab428",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 60144
+      },
+      "writtenOn": "2022-09-12T14:07:51Z",
+      "side": 1,
+      "message": "This path is different from the others, is that intentional?",
+      "range": {
+        "startLine": 13,
+        "startChar": 5,
+        "endLine": 13,
+        "endChar": 46
+      },
+      "revId": "13b1c009bcacd721f1ac2cfecaa4d5c84f465955",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
