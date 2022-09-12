@@ -22,6 +22,30 @@
       },
       "revId": "13b1c009bcacd721f1ac2cfecaa4d5c84f465955",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f85d94c_055ec566",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 59589
+      },
+      "writtenOn": "2022-09-12T14:16:48Z",
+      "side": 1,
+      "message": "whoops, detritus from a local script\n\nremoved",
+      "parentUuid": "df680ce1_a27ab428",
+      "range": {
+        "startLine": 13,
+        "startChar": 5,
+        "endLine": 13,
+        "endChar": 46
+      },
+      "revId": "13b1c009bcacd721f1ac2cfecaa4d5c84f465955",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
