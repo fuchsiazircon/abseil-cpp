@@ -31,7 +31,7 @@ config("abseil_config") {
 
     "-Wno-conversion",
 
-    # TODO(fxbug.dev/104049): This can be removed once all warning options
+    # TODO(fxbug.dev/42055162): This can be removed once all warning options
     # bellow are supported by the current Fuchsia Clang toolchain.
     "-Wno-unknown-warning-option",
 
@@ -39,10 +39,10 @@ config("abseil_config") {
     # in https://reviews.llvm.org/D64666 and is failing in duration.cc:190:12
     "-Wno-implicit-int-float-conversion",
 
-    # TODO(fxbug.dev/104160): -Warray-parameter is failing in wyhash.cc:31.
+    # TODO(fxbug.dev/42055286): -Warray-parameter is failing in wyhash.cc:31.
     "-Wno-array-parameter",
 
-    # TODO(fxbug.dev/104339): -Wdeprecated-builtins is failing in type_traits.h:293.
+    # TODO(fxbug.dev/42055484): -Wdeprecated-builtins is failing in type_traits.h:293.
     "-Wno-deprecated-builtins",
   ]
 }
