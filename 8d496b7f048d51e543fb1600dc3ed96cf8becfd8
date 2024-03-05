@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "005413b4_9fd44ba0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 52399
+      },
+      "writtenOn": "2024-03-05T18:02:25Z",
+      "side": 1,
+      "message": "PTAL, this should help with https://fxrev.dev/991394.",
+      "revId": "8d496b7f048d51e543fb1600dc3ed96cf8becfd8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
