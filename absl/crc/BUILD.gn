@@ -1,0 +1,98 @@
+visibility = [
+  "$cobalt_root/*",
+  "//third_party/abseil-cpp/*",
+  "//third_party/gvisor_syscall_tests/*",
+  "//third_party/tink/*",
+]
+
+source_set("cpu_detect") {
+  public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
+  sources = [ "internal/cpu_detect.cc" ]
+  public = [ "internal/cpu_detect.h" ]
+  deps = [
+    "../base",
+    "../base:config",
+  ]
+}
+
+source_set("crc_internal") {
+  public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
+  sources = [
+    "internal/crc.cc",
+    "internal/crc_internal.h",
+    "internal/crc_x86_arm_combined.cc",
+  ]
+  public = [
+    "internal/crc.h",
+    "internal/crc32_x86_arm_combined_simd.h",
+  ]
+
+  deps = [
+    ":cpu_detect",
+    "../base:config",
+    "../base:core_headers",
+    "../base:endian",
+    "../base:prefetch",
+    "../base:raw_logging_internal",
+    "../memory",
+    "../numeric:bits",
+  ]
+}
+
+source_set("crc32c") {
+  public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
+  sources = [
+    "crc32c.cc",
+    "internal/crc32c_inline.h",
+    "internal/crc_memcpy_fallback.cc",
+    "internal/crc_memcpy_x86_arm_combined.cc",
+    "internal/crc_non_temporal_memcpy.cc",
+  ]
+  public = [
+    "crc32c.h",
+    "internal/crc32c.h",
+    "internal/crc_memcpy.h",
+  ]
+  deps = [
+    ":cpu_detect",
+    ":crc_internal",
+    ":non_temporal_memcpy",
+    "../base:config",
+    "../base:core_headers",
+    "../base:endian",
+    "../base:prefetch",
+    "../strings",
+    "../strings:str_format",
+  ]
+}
+
+source_set("non_temporal_arm_intrinsics") {
+  public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
+
+  public = [ "internal/non_temporal_arm_intrinsics.h" ]
+  deps = [ "../base:config" ]
+}
+
+source_set("non_temporal_memcpy") {
+  public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
+
+  public = [ "internal/non_temporal_memcpy.h" ]
+
+  deps = [
+    ":non_temporal_arm_intrinsics",
+    "../base:config",
+    "../base:core_headers",
+  ]
+}
+
+source_set("crc_cord_state") {
+  public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
+  sources = [ "internal/crc_cord_state.cc" ]
+  public = [ "internal/crc_cord_state.h" ]
+  deps = [
+    ":crc32c",
+    "../base:config",
+    "../base:no_destructor",
+    "../numeric:bits",
+  ]
+}

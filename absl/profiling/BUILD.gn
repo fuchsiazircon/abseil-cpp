@@ -1,0 +1,45 @@
+# Copyright 2018 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+# Please do not add more entries to this list. We plan to remove
+# abseil-cpp from the Fuchsia platform source tree once cobalt
+# moves out-of-tree.
+visibility = [
+  "$cobalt_root/*",
+  "//third_party/abseil-cpp/*",
+  "//third_party/gvisor_syscall_tests/*",
+  "//third_party/tink/*",
+]
+
+source_set("sample_recorder") {
+  public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
+
+  public = [ "internal/sample_recorder.h" ]
+  deps = [
+    "../base:config",
+    "../base:core_headers",
+    "../synchronization",
+    "../time",
+  ]
+}
+
+source_set("exponential_biased") {
+  public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
+  sources = [ "internal/exponential_biased.cc" ]
+  public = [ "internal/exponential_biased.h" ]
+  deps = [
+    "../base:config",
+    "../base:core_headers",
+  ]
+}
+
+source_set("periodic_sampler") {
+  public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
+  sources = [ "internal/periodic_sampler.cc" ]
+  public = [ "internal/periodic_sampler.h" ]
+  deps = [
+    ":exponential_biased",
+    "../base:core_headers",
+  ]
+}

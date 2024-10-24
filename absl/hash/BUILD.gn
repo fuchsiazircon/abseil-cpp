@@ -19,12 +19,14 @@ source_set("hash") {
 
   deps = [
     ":city",
-    ":wyhash",
+    ":low_level_hash",
     "../base:config",
     "../base:core_headers",
     "../base:endian",
     "../container:fixed_array",
+    "../functional:function_ref",
     "../meta:type_traits",
+    "../numeric:bits",
     "../numeric:int128",
     "../strings",
     "../types:optional",
@@ -46,15 +48,16 @@ source_set("city") {
   ]
 }
 
-source_set("wyhash") {
+source_set("low_level_hash") {
   public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
 
-  sources = [ "internal/wyhash.cc" ]
-  public = [ "internal/wyhash.h" ]
+  sources = [ "internal/low_level_hash.cc" ]
+  public = [ "internal/low_level_hash.h" ]
 
   deps = [
     "../base:config",
     "../base:endian",
+    "../base:prefetch",
     "../numeric:int128",
   ]
 }

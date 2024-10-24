@@ -43,6 +43,26 @@ source_set("log_severity") {
   ]
 }
 
+source_set("no_destructor") {
+  public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
+  public = [ "no_destructor.h" ]
+  deps = [
+    ":config",
+    ":nullability",
+  ]
+}
+
+source_set("nullability") {
+  public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
+
+  sources = [ "internal/nullability_impl.h" ]
+  public = [ "nullability.h" ]
+  deps = [
+    ":core_headers",
+    "../meta:type_traits",
+  ]
+}
+
 source_set("raw_logging_internal") {
   public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
 
@@ -218,18 +238,6 @@ source_set("endian") {
   ]
 }
 
-source_set("exponential_biased") {
-  public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
-
-  sources = [ "internal/exponential_biased.cc" ]
-  public = [ "internal/exponential_biased.h" ]
-
-  deps = [
-    ":config",
-    ":core_headers",
-  ]
-}
-
 source_set("periodic_sampler") {
   public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
 
@@ -261,4 +269,15 @@ source_set("fast_type_id") {
   public = [ "internal/fast_type_id.h" ]
 
   deps = [ ":config" ]
+}
+
+source_set("prefetch") {
+  public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
+
+  public = [ "prefetch.h" ]
+
+  deps = [
+    ":config",
+    ":core_headers",
+  ]
 }

@@ -12,6 +12,20 @@ visibility = [
   "//third_party/tink/*",
 ]
 
+source_set("string_view"){
+  public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
+
+    sources = ["string_view.cc"]
+    public = ["string_view.h"]
+    deps = [
+        "../base",
+        "../base:config",
+        "../base:core_headers",
+        "../base:nullability",
+        "../base:throw_delegate",
+    ]
+}
+
 source_set("strings") {
   public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
 
@@ -101,17 +115,17 @@ source_set("cord_internal") {
     "internal/cord_rep_btree_navigator.cc",
     "internal/cord_rep_btree_reader.cc",
     "internal/cord_rep_consume.cc",
-    "internal/cord_rep_ring.cc",
+    "internal/cord_rep_crc.cc",
   ]
   public = [
+    "internal/cord_data_edge.h",
     "internal/cord_internal.h",
     "internal/cord_rep_btree.h",
     "internal/cord_rep_btree_navigator.h",
     "internal/cord_rep_btree_reader.h",
     "internal/cord_rep_consume.h",
+    "internal/cord_rep_crc.h",
     "internal/cord_rep_flat.h",
-    "internal/cord_rep_ring.h",
-    "internal/cord_rep_ring_reader.h",
   ]
 
   deps = [
@@ -123,8 +137,10 @@ source_set("cord_internal") {
     "../base:raw_logging_internal",
     "../base:throw_delegate",
     "../container:compressed_tuple",
+    "../container:container_memory",
     "../container:inlined_vector",
     "../container:layout",
+    "../crc:crc_cord_state",
     "../functional:function_ref",
     "../meta:type_traits",
     "../types:span",
@@ -241,8 +257,8 @@ source_set("cordz_functions") {
   deps = [
     "../base:config",
     "../base:core_headers",
-    "../base:exponential_biased",
     "../base:raw_logging_internal",
+    "../profiling:exponential_biased",
   ]
 }
 

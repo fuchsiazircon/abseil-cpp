@@ -40,7 +40,6 @@ group("absl") {
     "functional:function_ref",
     "hash",
     "hash:city",
-    "hash:wyhash",
     "memory",
     "meta:type_traits",
     "numeric:bits",

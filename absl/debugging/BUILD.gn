@@ -41,6 +41,23 @@ source_set("symbolize") {
   ]
 }
 
+source_set("examine_stack") {
+  public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
+    sources = [
+        "internal/examine_stack.cc",
+    ]
+    public = [
+        "internal/examine_stack.h",
+    ]
+    deps = [
+        ":stacktrace",
+        ":symbolize",
+        "../base:config",
+        "../base:core_headers",
+        "../base:raw_logging_internal",
+    ]
+}
+
 source_set("demangle_internal") {
   public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
 

@@ -178,7 +178,7 @@ source_set("hashtablez_sampler") {
     ":have_sse",
     "../base",
     "../base:core_headers",
-    "../base:exponential_biased",
+    "../profiling:exponential_biased",
     "../debugging:stacktrace",
     "../memory",
     "../synchronization",

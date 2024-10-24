@@ -20,6 +20,7 @@ source_set("status") {
   ]
 
   sources = [
+    "internal/status_internal.cc",
     "internal/status_internal.h",
     "status.cc",
     "status_payload_printer.cc",
@@ -28,14 +29,20 @@ source_set("status") {
     "../base:atomic_hook",
     "../base:config",
     "../base:core_headers",
+    "../base:no_destructor",
+    "../base:nullability",
     "../base:raw_logging_internal",
+    "../base:strerror",
     "../container:inlined_vector",
     "../debugging:stacktrace",
     "../debugging:symbolize",
+    "../functional:function_ref",
+    "../memory",
     "../strings",
     "../strings:cord",
     "../strings:str_format",
     "../types:optional",
+    "../types:span",
   ]
 }
 
