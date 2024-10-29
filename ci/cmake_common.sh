@@ -14,11 +14,15 @@
 
 # The commit of GoogleTest to be used in the CMake tests in this directory.
 # Keep this in sync with the commit in the WORKSPACE file.
+<<<<<<< HEAD   (6bdd1a Replace camrdale with pankhurst in owners.)
 # TODO(dmauro): After the next GoogleTest release, use the stable file required
 # by Bzlmod.  This means downloading a copy of the file and reuploading it to
 # avoid changing checksums if the compression is changed by GitHub.  It also
 # means stop referring to it as a commit and instead use the uploaded filename.
 readonly ABSL_GOOGLETEST_COMMIT="f8d7d77c06936315286eb55f8de22cd23c188571"
+=======
+readonly ABSL_GOOGLETEST_COMMIT="b796f7d44681514f58a683a3a71ff17c94edb0c1" # v1.13.0
+>>>>>>> BRANCH (1b6657 Prepare 20230125.4 patch for Apple Privacy Manifest (#1621))
 
 # Avoid depending on GitHub by looking for a cached copy of the commit first.
 if [[ -r "${KOKORO_GFILE_DIR:-}/distdir/${ABSL_GOOGLETEST_COMMIT}.zip" ]]; then

@@ -186,6 +186,7 @@ function(absl_cc_library)
         endif()
       endif()
     endforeach()
+<<<<<<< HEAD   (6bdd1a Replace camrdale with pankhurst in owners.)
     set(skip_next_cflag OFF)
     foreach(cflag ${ABSL_CC_LIB_COPTS})
       if(skip_next_cflag)
@@ -196,6 +197,10 @@ function(absl_cc_library)
         # reaches the "^-m" filter.
         set(skip_next_cflag ON)
       elseif(${cflag} MATCHES "^(-Wno|/wd)")
+=======
+    foreach(cflag ${ABSL_CC_LIB_COPTS})
+      if(${cflag} MATCHES "^(-Wno|/wd)")
+>>>>>>> BRANCH (1b6657 Prepare 20230125.4 patch for Apple Privacy Manifest (#1621))
         # These flags are needed to suppress warnings that might fire in our headers.
         set(PC_CFLAGS "${PC_CFLAGS} ${cflag}")
       elseif(${cflag} MATCHES "^(-W|/w[1234eo])")
@@ -306,7 +311,7 @@ Cflags: -I\${includedir}${PC_CFLAGS}\n")
     if(ABSL_ENABLE_INSTALL)
       set_target_properties(${_NAME} PROPERTIES
         OUTPUT_NAME "absl_${_NAME}"
-        SOVERSION 0
+        SOVERSION "2301.0.0"
       )
     endif()
   else()
