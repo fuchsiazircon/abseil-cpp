@@ -19,17 +19,19 @@ source_set("hash") {
 
   deps = [
     ":city",
-    ":wyhash",
-    "../base:config",
-    "../base:core_headers",
-    "../base:endian",
-    "../container:fixed_array",
-    "../meta:type_traits",
-    "../numeric:int128",
-    "../strings",
-    "../types:optional",
-    "../types:variant",
-    "../utility",
+    ":low_level_hash",
+    "//third_party/abseil-cpp/absl/base:config",
+    "//third_party/abseil-cpp/absl/base:core_headers",
+    "//third_party/abseil-cpp/absl/base:endian",
+    "//third_party/abseil-cpp/absl/container:fixed_array",
+    "//third_party/abseil-cpp/absl/functional:function_ref",
+    "//third_party/abseil-cpp/absl/meta:type_traits",
+    "//third_party/abseil-cpp/absl/numeric:bits",
+    "//third_party/abseil-cpp/absl/numeric:int128",
+    "//third_party/abseil-cpp/absl/strings",
+    "//third_party/abseil-cpp/absl/types:optional",
+    "//third_party/abseil-cpp/absl/types:variant",
+    "//third_party/abseil-cpp/absl/utility",
   ]
 }
 
@@ -40,21 +42,21 @@ source_set("city") {
   public = [ "internal/city.h" ]
 
   deps = [
-    "../base:config",
-    "../base:core_headers",
-    "../base:endian",
+    "//third_party/abseil-cpp/absl/base:config",
+    "//third_party/abseil-cpp/absl/base:core_headers",
+    "//third_party/abseil-cpp/absl/base:endian",
   ]
 }
 
-source_set("wyhash") {
+source_set("low_level_hash") {
   public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
 
-  sources = [ "internal/wyhash.cc" ]
-  public = [ "internal/wyhash.h" ]
+  sources = [ "internal/low_level_hash.cc" ]
+  public = [ "internal/low_level_hash.h" ]
 
   deps = [
-    "../base:config",
-    "../base:endian",
-    "../numeric:int128",
+    "//third_party/abseil-cpp/absl/base:config",
+    "//third_party/abseil-cpp/absl/base:endian",
+    "//third_party/abseil-cpp/absl/numeric:int128",
   ]
 }
