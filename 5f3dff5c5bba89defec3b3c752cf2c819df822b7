@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54575fd6_034caaa3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2024-11-01T00:27:08Z",
+      "side": 1,
+      "message": "Just for my own knowledge, were the BUILD.gn files manually generated?  Or is there a tool to run that does much of it, like the `convert_for_cobalt` script that is used in Tink?",
+      "revId": "5f3dff5c5bba89defec3b3c752cf2c819df822b7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
