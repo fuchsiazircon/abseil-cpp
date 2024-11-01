@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af44c16c_42e018a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-11-01T23:46:41Z",
+      "side": 1,
+      "message": "Hi Steve, this should resolve the CQ failure for rolling abseil to Fuchsia",
+      "revId": "afdcc2c2dae67d40d13e41fd92a6e08990ca076f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
