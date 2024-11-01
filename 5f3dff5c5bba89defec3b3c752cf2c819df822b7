@@ -16,6 +16,24 @@
       "message": "Just for my own knowledge, were the BUILD.gn files manually generated?  Or is there a tool to run that does much of it, like the `convert_for_cobalt` script that is used in Tink?",
       "revId": "5f3dff5c5bba89defec3b3c752cf2c819df822b7",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c87f8f96_0424ecb0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-11-01T00:54:59Z",
+      "side": 1,
+      "message": "Yes, I manually wrote the BUILD.gn files by running `fx build`, check the error message, go to the corresponding BUILD.gn files and apply all the update in BUILD.bazel to it. \n\nSince cobalt is not the only user of it, I did not try to write a script to do the conversion",
+      "parentUuid": "54575fd6_034caaa3",
+      "revId": "5f3dff5c5bba89defec3b3c752cf2c819df822b7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
