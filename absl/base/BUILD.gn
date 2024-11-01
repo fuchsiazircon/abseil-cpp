@@ -43,6 +43,29 @@ source_set("log_severity") {
   ]
 }
 
+source_set("no_destructor") {
+  public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
+
+  public = [ "no_destructor.h" ]
+
+  deps = [
+    ":config",
+    ":nullability",
+  ]
+}
+
+source_set("nullability") {
+  public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
+
+  sources = [ "internal/nullability_impl.h" ]
+  public = [ "nullability.h" ]
+
+  deps = [
+    ":core_headers",
+    "//third_party/abseil-cpp/absl/meta:type_traits",
+  ]
+}
+
 source_set("raw_logging_internal") {
   public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
 
@@ -53,6 +76,7 @@ source_set("raw_logging_internal") {
     ":atomic_hook",
     ":config",
     ":core_headers",
+    ":errno_saver",
     ":log_severity",
   ]
 }
@@ -86,6 +110,20 @@ source_set("config") {
   ]
 }
 
+source_set("cycleclock_internal") {
+  public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
+
+  public = [
+    "internal/cycleclock_config.h",
+    "internal/unscaledcycleclock_config.h",
+  ]
+
+  deps = [
+    ":base_internal",
+    ":config",
+  ]
+}
+
 source_set("dynamic_annotations") {
   public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
 
@@ -101,7 +139,6 @@ source_set("dynamic_annotations") {
 source_set("core_headers") {
   public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
 
-  sources = [ "internal/thread_annotations.h" ]
   public = [
     "attributes.h",
     "const_init.h",
@@ -122,6 +159,7 @@ source_set("malloc_internal") {
     "internal/direct_mmap.h",
     "internal/low_level_alloc.h",
   ]
+
   deps = [
     ":base",
     ":base_internal",
@@ -145,7 +183,7 @@ source_set("base_internal") {
 
   deps = [
     ":config",
-    "../meta:type_traits",
+    "//third_party/abseil-cpp/absl/meta:type_traits",
   ]
 }
 
@@ -177,11 +215,13 @@ source_set("base") {
     ":base_internal",
     ":config",
     ":core_headers",
+    ":cycleclock_internal",
     ":dynamic_annotations",
     ":log_severity",
+    ":nullability",
     ":raw_logging_internal",
     ":spinlock_wait",
-    "../meta:type_traits",
+    "//third_party/abseil-cpp/absl/meta:type_traits",
   ]
 }
 
@@ -215,30 +255,7 @@ source_set("endian") {
     ":base",
     ":config",
     ":core_headers",
-  ]
-}
-
-source_set("exponential_biased") {
-  public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
-
-  sources = [ "internal/exponential_biased.cc" ]
-  public = [ "internal/exponential_biased.h" ]
-
-  deps = [
-    ":config",
-    ":core_headers",
-  ]
-}
-
-source_set("periodic_sampler") {
-  public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
-
-  sources = [ "internal/periodic_sampler.cc" ]
-  public = [ "internal/periodic_sampler.h" ]
-
-  deps = [
-    ":core_headers",
-    ":exponential_biased",
+    ":nullability",
   ]
 }
 
@@ -261,4 +278,15 @@ source_set("fast_type_id") {
   public = [ "internal/fast_type_id.h" ]
 
   deps = [ ":config" ]
+}
+
+source_set("prefetch") {
+  public_configs = [ "//third_party/abseil-cpp:abseil_config" ]
+
+  public = [ "prefetch.h" ]
+
+  deps = [
+    ":config",
+    ":core_headers",
+  ]
 }
