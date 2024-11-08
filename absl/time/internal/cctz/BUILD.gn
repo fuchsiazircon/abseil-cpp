@@ -43,10 +43,14 @@ source_set("time_zone") {
     "include/cctz/zone_info_source.h",
   ]
 
-  deps = [
-    ":civil_time",
-    "//sdk/fidl/fuchsia.intl:fuchsia.intl_hlcpp",
-    "//sdk/lib/async-loop:async-loop-cpp",
-    "//sdk/lib/fdio:constants",
-  ]
+  deps = [ ":civil_time", ]
+
+  if (is_fuchsia) {
+    deps += [
+      "//sdk/fidl/fuchsia.intl:fuchsia.intl_hlcpp",
+      "//sdk/lib/async-loop:async-loop-cpp",
+      "//sdk/lib/fdio:constants",
+    ]
+  }
 }
+
