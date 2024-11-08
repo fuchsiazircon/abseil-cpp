@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dd0e2fd_8fa737da",
+        "filename": "absl/time/internal/cctz/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5030
+      },
+      "writtenOn": "2024-11-08T19:53:54Z",
+      "side": 1,
+      "message": "This isn\u0027t right - we use this source_set in both Fuchsia and host targets. What code specifically needs Fuchsia logic? We should put those dependencies into those targets specifically.",
+      "revId": "a14d477834ff31e70f3b764b84142ff2d73c640a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
