@@ -16,6 +16,24 @@
       "message": "This isn\u0027t right - we use this source_set in both Fuchsia and host targets. What code specifically needs Fuchsia logic? We should put those dependencies into those targets specifically.",
       "revId": "a14d477834ff31e70f3b764b84142ff2d73c640a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "840590d3_eadb4c6c",
+        "filename": "absl/time/internal/cctz/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 63794
+      },
+      "writtenOn": "2024-11-08T20:22:11Z",
+      "side": 1,
+      "message": "https://fuchsia.googlesource.com/third_party/abseil-cpp/+/refs/heads/main/absl/time/internal/cctz/src/time_zone_lookup.cc uses Fuchsia logic.\n\nFigured it out that we should depend on Fuchsia specific target if it build for Fuchsia target ONLY. fxr/1152820 fix it.",
+      "parentUuid": "4dd0e2fd_8fa737da",
+      "revId": "a14d477834ff31e70f3b764b84142ff2d73c640a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
