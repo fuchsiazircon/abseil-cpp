@@ -35,6 +35,8 @@ group("absl") {
     "container:raw_hash_set",
     "debugging:stacktrace",
     "debugging:symbolize",
+    "flags:marshalling",
+    "flags:flag_internal",
     "functional:bind_front",
     "functional:function_ref",
     "hash",
