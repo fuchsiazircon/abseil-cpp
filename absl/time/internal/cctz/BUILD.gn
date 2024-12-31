@@ -43,6 +43,14 @@ source_set("time_zone") {
     "include/cctz/zone_info_source.h",
   ]
 
+  defines = []
+  if (is_apple) {
+    frameworks = [ "Foundation.framework" ]
+
+    # Work-around for https://github.com/llvm/llvm-project/issues/117630
+    defines += [ "_XOPEN_SOURCE=700" ]
+  }
+
   deps = [ ":civil_time" ]
 
   if (is_fuchsia) {
