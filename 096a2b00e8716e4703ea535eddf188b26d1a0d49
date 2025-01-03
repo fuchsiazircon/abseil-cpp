@@ -46,6 +46,30 @@
       },
       "revId": "096a2b00e8716e4703ea535eddf188b26d1a0d49",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e3b85dc_8a23983f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2025-01-03T17:01:21Z",
+      "side": 1,
+      "message": "Ack, thanks for the context!",
+      "parentUuid": "4cec4db8_ca373786",
+      "range": {
+        "startLine": 10,
+        "startChar": 37,
+        "endLine": 11,
+        "endChar": 30
+      },
+      "revId": "096a2b00e8716e4703ea535eddf188b26d1a0d49",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
