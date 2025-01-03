@@ -22,6 +22,30 @@
       },
       "revId": "096a2b00e8716e4703ea535eddf188b26d1a0d49",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cec4db8_ca373786",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 55644
+      },
+      "writtenOn": "2025-01-03T01:55:08Z",
+      "side": 1,
+      "message": "I have a limited understanding of `_XOPEN_SOURCE` as well. But based on https://stackoverflow.com/questions/5378778/what-does-d-xopen-source-do-mean, I think `_XOPEN_SOURCE` refers to different versions of the POSIX standard.\n\nChromium recently added this workaround for their `third_party/abseil-cpp` code based on the discussion on https://github.com/llvm/llvm-project/issues/117630\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/abseil-cpp/absl/time/internal/cctz/BUILD.gn;l\u003d44;drc\u003d504cae132e08d9854f28901af0d9fdb284fd614b\n\nI\u0027m trying to add this temporary workaround to Fuchsia as well to unblock the Clang roll until we clarify this issue with the `libc++` maintainers in upstream LLVM.",
+      "parentUuid": "7cd3a0ad_ee245121",
+      "range": {
+        "startLine": 10,
+        "startChar": 37,
+        "endLine": 11,
+        "endChar": 30
+      },
+      "revId": "096a2b00e8716e4703ea535eddf188b26d1a0d49",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
