@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cd3a0ad_ee245121",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 45625
+      },
+      "writtenOn": "2025-01-03T01:32:32Z",
+      "side": 1,
+      "message": "For my context, what is _XOPEN_SOURCE and what determines the default values?",
+      "range": {
+        "startLine": 10,
+        "startChar": 37,
+        "endLine": 11,
+        "endChar": 30
+      },
+      "revId": "096a2b00e8716e4703ea535eddf188b26d1a0d49",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
